@@ -409,8 +409,8 @@ else document.addEventListener("loadingComplete", startReveals, { once: true });
 /*=============== EXPERIENCE TABS + NOTE FLIP ===============*/
 (function experience() {
 	const list = $("#companyList");
-	if (!list) return;
-	const tabs = $$(".company-tab", list);
+	const tabs = list ? $$(".company-tab", list) : [];
+	if (!tabs.length) return; // no experience entries: section is hidden
 	function moveBar(tab) {
 		list.style.setProperty("--tab-x", `${tab.offsetLeft}px`);
 		list.style.setProperty("--tab-w", `${tab.offsetWidth}px`);

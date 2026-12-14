@@ -9,176 +9,190 @@
  *
  * Leave a list empty ([]) to hide that section.
  */
+const icon = (slug) => `https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/${slug}.svg`;
+
 window.SITE = {
 	/* ---------- identity ---------- */
-	name: "[YOUR_NAME]",
-	shortName: "[SHORT_NAME]",
-	handle: "[HANDLE]", // used for the footer signature, e.g. "nauqh"
-	role: "[YOUR_ROLE]", // e.g. "a software engineer"
-	tagline: "[ONE_LINE_PITCH]", // e.g. "I build scalable data pipelines & intelligent workflows"
-	footerRole: "[FOOTER_ROLE]", // e.g. "Full Stack Engineer"
-	email: "[EMAIL@EXAMPLE.COM]",
+	name: "Shreyas More",
+	shortName: "Shreyas",
+	handle: "shreyas", // used for the footer signature
+	role: "an AI engineer",
+	tagline: "I build automations, turn data into charts and shape models into predictions",
+	footerRole: "AI Engineer",
+	email: "bettercallshreyas@gmail.com",
 	resumeUrl: "assets/pdf/resume.pdf",
-	portrait: "assets/img/portrait-placeholder.svg",
-	portraitAlt: "[PORTRAIT_ALT_TEXT]",
+	portrait: "assets/img/portrait.jpg",
+	portraitAlt: "Shreyas More holding a branch of red gulmohar flowers",
 
 	/* ---------- links ---------- */
 	links: {
-		github: "https://github.com/[GITHUB_USERNAME]",
-		linkedin: "https://www.linkedin.com/in/[LINKEDIN_SLUG]/",
+		github: "https://github.com/ShreyaasAI",
+		linkedin: "https://www.linkedin.com/in/shreyas-more-7465b941a/",
 	},
-	githubUsername: "", // e.g. "octocat" — leave empty to show the placeholder state
+	githubUsername: "ShreyaasAI",
 
 	/* ---------- hero ---------- */
-	heroTags: ["[TAG_1]", "[TAG_2]", "[TAG_3]", "[TAG_4]", "[TAG_5]"],
+	heroTags: ["AI Engineer", "Automation", "Data Analysis", "Machine Learning", "AI & ML grad '26"],
 
 	/* ---------- about (one string per paragraph) ---------- */
 	about: [
-		"[ABOUT_PARAGRAPH_1 — who you are and what you focus on.]",
-		"[ABOUT_PARAGRAPH_2 — what you do in your current role.]",
-		"[ABOUT_PARAGRAPH_3 — side projects / freelance work.]",
-		"[ABOUT_PARAGRAPH_4 — what roles you're open to.]",
+		"I'm Shreyas, an AI engineer. I graduated in 2026 with a degree in Artificial Intelligence & Machine Learning.",
+		"I love building automations: pipelines and agents that take repetitive work off people's plates.",
+		"I love data analysis, turning raw data into insight and that insight into clear, beautiful charts.",
+		"And I love machine learning: shaping models into predictions that actually mean something.",
 	],
 
 	/* ---------- skills ("what I use") ----------
 	 * icon: a Boxicons class (https://boxicons.com)
-	 * chips: { label, logo? } — logo is an SVG url (simple-icons works well:
-	 *   https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/<slug>.svg)
+	 * chips: { label, logo? } — logo is an SVG url, e.g. icon("python") from simple-icons,
 	 *   or { label, icon: "bx-..." } for a boxicon.
 	 */
 	stack: [
 		{
-			label: "[AREA_1]",
+			label: "AI & Agents",
 			icon: "bx-brain",
-			headline: "[ONE_LINE_ABOUT_THIS_AREA]",
-			core: [{ label: "[TOOL]" }, { label: "[TOOL]" }],
-			familiar: [{ label: "[TOOL]" }],
+			headline: "LLM apps and agent workflows",
+			core: [
+				{ label: "LangChain", logo: icon("langchain") },
+				{ label: "LangGraph", logo: icon("langgraph") },
+				{ label: "LangSmith" },
+				{ label: "Claude Code", logo: icon("claude") },
+				{ label: "Hermes" },
+				{ label: "OpenClaw" },
+			],
 		},
 		{
-			label: "[AREA_2]",
+			label: "Data & ML",
+			icon: "bx-line-chart",
+			headline: "From raw data to charts and predictions",
+			core: [
+				{ label: "Python", logo: icon("python") },
+				{ label: "Pandas", logo: icon("pandas") },
+				{ label: "NumPy", logo: icon("numpy") },
+				{ label: "Matplotlib", icon: "bx-bar-chart-alt-2" },
+				{ label: "scikit-learn", logo: icon("scikitlearn") },
+			],
+		},
+		{
+			label: "Data & Automation",
 			icon: "bx-data",
-			headline: "[ONE_LINE_ABOUT_THIS_AREA]",
-			core: [{ label: "[TOOL]" }, { label: "[TOOL]" }],
-			familiar: [{ label: "[TOOL]" }],
+			headline: "Databases and the automations around them",
+			core: [
+				{ label: "SQL", icon: "bx-data" },
+				{ label: "PostgreSQL", logo: icon("postgresql") },
+				{ label: "n8n", logo: icon("n8n") },
+			],
 		},
 		{
-			label: "[AREA_3]",
+			label: "Cloud & Web",
 			icon: "bx-server",
-			headline: "[ONE_LINE_ABOUT_THIS_AREA]",
-			core: [{ label: "[TOOL]" }, { label: "[TOOL]" }],
-			familiar: [{ label: "[TOOL]" }],
-		},
-		{
-			label: "[AREA_4]",
-			icon: "bx-layout",
-			headline: "[ONE_LINE_ABOUT_THIS_AREA]",
-			core: [{ label: "[TOOL]" }, { label: "[TOOL]" }],
-			familiar: [{ label: "[TOOL]" }],
+			headline: "Shipping it: containers, cloud and a UI",
+			core: [
+				{ label: "AWS", icon: "bxl-aws" },
+				{ label: "Docker", logo: icon("docker") },
+				{ label: "Kubernetes", logo: icon("kubernetes") },
+				{ label: "TypeScript", logo: icon("typescript") },
+				{ label: "React", logo: icon("react") },
+				{ label: "Node.js", logo: icon("nodedotjs") },
+			],
 		},
 	],
 
-	/* ---------- workflow / process section (the original's "agent teams") ---------- */
+	/* ---------- workflow / process section ---------- */
 	process: {
-		title: ["how I [VERB]", "[NOUN]"], // second part is the emphasised word
-		sideNote: "[SIDE_NOTE_LINE_1]<br>[SIDE_NOTE_LINE_2]",
-		lead: "[INTRO_SENTENCE_ABOUT_YOUR_PROCESS]",
+		title: ["how I turn data into", "automations"], // second part is the emphasised word
+		sideNote: "from raw data<br>to working automation",
+		lead: "Most of what I build follows the same path: get the data, understand it, model it, then automate it so it keeps running without me.",
 		steps: [
-			{ name: "[STEP_1]", text: "[STEP_1_DESCRIPTION]" },
-			{ name: "[STEP_2]", text: "[STEP_2_DESCRIPTION]" },
-			{ name: "[STEP_3]", text: "[STEP_3_DESCRIPTION]" },
-			{ name: "[STEP_4]", text: "[STEP_4_DESCRIPTION]" },
+			{ name: "Collect", text: "Pull and clean the data with SQL, PostgreSQL and Pandas." },
+			{ name: "Analyse", text: "Explore it with NumPy and Pandas, and turn the findings into clear Matplotlib charts." },
+			{ name: "Model", text: "Train and compare scikit-learn models until the predictions mean something." },
+			{ name: "Automate", text: "Wire it into n8n flows or LangGraph agents, package it with Docker and ship it." },
 		],
-		tools: [{ label: "[TOOL]" }, { label: "[TOOL]" }],
+		tools: [
+			{ label: "n8n", logo: icon("n8n") },
+			{ label: "LangGraph", logo: icon("langgraph") },
+			{ label: "Claude Code", logo: icon("claude") },
+			{ label: "Docker", logo: icon("docker") },
+		],
 	},
 
 	/* ---------- education timeline ---------- */
 	education: [
 		{
-			dates: "[START] - [END]",
+			dates: "[START_YEAR] - 2026",
 			school: "[INSTITUTION]",
 			logo: "", // optional image url
 			location: "[CITY, COUNTRY]",
-			degree: "[DEGREE]",
-			notes: ["[SPECIALISATION / GPA]"],
-		},
-		{
-			dates: "[START] - [END]",
-			school: "[INSTITUTION]",
-			logo: "",
-			location: "[CITY, COUNTRY]",
-			degree: "[DEGREE]",
-			notes: ["[DETAIL]"],
+			degree: "[DEGREE] in Artificial Intelligence & Machine Learning",
+			notes: ["Graduated 2026"],
 		},
 	],
 
 	/* ---------- experience (tabs on the left, details on the right) ----------
-	 * back: optional second "page" of the same role; the arrow button flips to it.
+	 * Empty = section hidden. Shape:
+	 * { id, company, tabRole, title, dates, metrics: [..], bullets: [..], back?: { metrics, bullets } }
 	 */
-	experience: [
-		{
-			id: "job1",
-			company: "[COMPANY_1]",
-			tabRole: "[SHORT_LABEL]",
-			title: "[JOB_TITLE]",
-			dates: "[START] ~ Present",
-			metrics: ["[FOCUS_AREA]", "[FOCUS_AREA]", "[FOCUS_AREA]"],
-			bullets: ["[ACHIEVEMENT_1]", "[ACHIEVEMENT_2]", "[ACHIEVEMENT_3]"],
-			back: {
-				metrics: ["[OTHER_FOCUS_AREA]", "[OTHER_FOCUS_AREA]"],
-				bullets: ["[OTHER_ACHIEVEMENT_1]", "[OTHER_ACHIEVEMENT_2]"],
-			},
-		},
-		{
-			id: "job2",
-			company: "[COMPANY_2]",
-			tabRole: "[SHORT_LABEL]",
-			title: "[JOB_TITLE]",
-			dates: "[START] ~ [END]",
-			metrics: ["[FOCUS_AREA]", "[FOCUS_AREA]"],
-			bullets: ["[ACHIEVEMENT_1]", "[ACHIEVEMENT_2]"],
-		},
-		{
-			id: "job3",
-			company: "[COMPANY_3]",
-			tabRole: "[SHORT_LABEL]",
-			title: "[JOB_TITLE]",
-			dates: "[START] ~ [END]",
-			metrics: ["[FOCUS_AREA]"],
-			bullets: ["[ACHIEVEMENT_1]"],
-		},
-	],
+	experience: [],
 
 	/* ---------- "what I'm building now" feature card ----------
 	 * Set to null to hide the section.
 	 */
 	building: {
-		name: "[CURRENT_PROJECT_NAME]",
-		status: "in progress",
-		pitch: "[TWO_SENTENCE_PITCH]",
-		image: "assets/img/project-placeholder.svg",
-		imageAlt: "[IMAGE_ALT]",
-		notes: [
-			// optional screenshots that fan out beside the main image
-			{ src: "assets/img/project-placeholder.svg", caption: "[CAPTION]" },
-			{ src: "assets/img/project-placeholder.svg", caption: "[CAPTION]" },
-		],
-		tech: ["[TECH]", "[TECH]", "[TECH]"],
-		liveUrl: "#",
-		liveLabel: "[CTA_LABEL]",
-		sourceUrl: "#",
+		name: "Arbiter",
+		status: "latest build",
+		pitch: "Don't trust one model's answer. Arbiter sends an LLM answer to accuracy, logic and completeness critics running in parallel on different models, then an adjudicator settles their disagreements into one confidence-scored verdict.",
+		image: "assets/img/projects/arbiter.png",
+		imageAlt: "Arbiter landing page",
+		notes: [],
+		tech: ["LangGraph", "FastAPI", "Next.js", "Docker"],
+		liveUrl: "https://arbiter-api-rho.vercel.app/",
+		liveLabel: "Try Arbiter",
+		sourceUrl: "https://github.com/ShreyaasAI/Arbiter",
 	},
 
 	/* ---------- projects grid ("things I've built") ----------
-	 * Intentionally empty: add your own. Each project opens the side drawer.
-	 * {
-	 *   title, tag, year, image, images?: [..], url, github?,
-	 *   description, tech: "A, B, C"
-	 * }
+	 * { title, tag, year, image, images?: [..], url, github?, description, tech: "A, B, C" }
 	 */
-	projects: [],
+	projects: [
+		{
+			title: "Fixable",
+			tag: "AI agent",
+			year: "2026",
+			image: "assets/img/projects/fixable.png",
+			url: "https://fixable-code.vercel.app/",
+			github: "https://github.com/ShreyaasAI/Fixable",
+			description: "Red test in, green PR out. Point Fixable at a failing test in your GitHub repo: an agent works on a copy in a sandbox, shows every step, asks before anything risky, and opens a pull request with the passing run attached.",
+			tech: "Python, FastAPI, PostgreSQL, Supabase, Docker, React, TypeScript",
+		},
+		{
+			title: "Arbiter",
+			tag: "LLM evaluation",
+			year: "2026",
+			image: "assets/img/projects/arbiter.png",
+			url: "https://arbiter-api-rho.vercel.app/",
+			github: "https://github.com/ShreyaasAI/Arbiter",
+			description: "Puts an LLM answer on trial: three critic models check accuracy, logic and completeness in parallel, and an adjudicator plus a Bayesian model return one confidence-scored verdict with quoted callouts.",
+			tech: "Python, LangGraph, FastAPI, Next.js, TypeScript, Docker",
+		},
+		{
+			title: "Return Desk",
+			tag: "Vision + ML",
+			year: "2026",
+			image: "assets/img/project-placeholder.svg",
+			url: "https://return-desk.streamlit.app",
+			github: "https://github.com/ShreyaasAI/VLM-return-tracker",
+			description: "AI returns dashboard for clothing stores. A vision-language model reads each return photo to identify the product and defect, a scikit-learn risk model and hard rules flag risky cases, and an LLM routes each one to a human or handles it automatically.",
+			tech: "Python, Qwen-VL, scikit-learn, FastAPI, PostgreSQL, Streamlit",
+		},
+	],
 
 	/* ---------- archive.html table ----------
 	 * { year, title, madeAt, tech: [..], url }
 	 */
-	archive: [],
+	archive: [
+		{ year: "2026", title: "Arbiter", madeAt: "Personal", tech: ["LangGraph", "FastAPI", "Next.js"], url: "https://arbiter-api-rho.vercel.app/" },
+		{ year: "2026", title: "Fixable", madeAt: "Personal", tech: ["FastAPI", "Supabase", "React"], url: "https://fixable-code.vercel.app/" },
+		{ year: "2026", title: "Return Desk", madeAt: "Personal", tech: ["Qwen-VL", "scikit-learn", "Streamlit"], url: "https://return-desk.streamlit.app" },
+	],
 };
