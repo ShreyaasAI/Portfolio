@@ -58,11 +58,11 @@ function renderStack() {
 	el.innerHTML = SITE.stack
 		.map(
 			(a) => `
-		<article class="stack__card" data-reveal>
+		<article class="stack__card">
 			<h3 class="stack__label"><i class="bx ${esc(a.icon || "bx-code-alt")}" aria-hidden="true"></i>${esc(a.label)}</h3>
 			<p class="stack__headline">${esc(a.headline)}</p>
-			<div class="stack__tier"><span class="stack__tier-label">core</span><ul class="chips">${(a.core || []).map(chip).join("")}</ul></div>
-			${a.familiar?.length ? `<div class="stack__tier stack__tier--muted"><span class="stack__tier-label">familiar</span><ul class="chips">${a.familiar.map(chip).join("")}</ul></div>` : ""}
+			<div class="stack__tier"><span class="stack__tier-label">core</span><ul class="stack__chips">${(a.core || []).map(chip).join("")}</ul></div>
+			${a.familiar?.length ? `<div class="stack__tier stack__tier--muted"><span class="stack__tier-label">familiar</span><ul class="stack__chips">${a.familiar.map(chip).join("")}</ul></div>` : ""}
 		</article>`,
 		)
 		.join("");
@@ -373,7 +373,7 @@ function onScroll() {
 		const bg = active.dataset.headerColor;
 		header.style.setProperty("--header-bg", bg);
 		header.style.setProperty("--header-ink", contrastInk(bg));
-		const accent = getComputedStyle(active).getPropertyValue("--accent").trim();
+		const accent = active.dataset.headerAccent || getComputedStyle(active).getPropertyValue("--accent").trim();
 		if (accent && progress) progress.style.setProperty("--header-accent", accent);
 	}
 

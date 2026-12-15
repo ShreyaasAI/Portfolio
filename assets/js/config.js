@@ -49,51 +49,70 @@ window.SITE = {
 	 */
 	stack: [
 		{
-			label: "AI & Agents",
+			label: "ai & agents",
 			icon: "bx-brain",
-			headline: "LLM apps and agent workflows",
+			headline: "I build agents that plan, call tools and answer.",
 			core: [
 				{ label: "LangChain", logo: icon("langchain") },
 				{ label: "LangGraph", logo: icon("langgraph") },
-				{ label: "LangSmith" },
+				{ label: "LangSmith", icon: "bx-search-alt" },
 				{ label: "Claude Code", logo: icon("claude") },
-				{ label: "Hermes" },
-				{ label: "OpenClaw" },
+			],
+			familiar: [
+				{ label: "CrewAI", logo: icon("crewai") },
+				{ label: "Hugging Face", logo: icon("huggingface") },
+				{ label: "FAISS", icon: "bx-vector" },
+				{ label: "Hermes", icon: "bx-bot" },
+				{ label: "OpenClaw", icon: "bx-bot" },
 			],
 		},
 		{
-			label: "Data & ML",
-			icon: "bx-line-chart",
-			headline: "From raw data to charts and predictions",
+			label: "data & ml",
+			icon: "bx-data",
+			headline: "I turn raw data into charts and predictions.",
 			core: [
 				{ label: "Python", logo: icon("python") },
+				{ label: "SQL", icon: "bx-data" },
 				{ label: "Pandas", logo: icon("pandas") },
 				{ label: "NumPy", logo: icon("numpy") },
-				{ label: "Matplotlib", icon: "bx-bar-chart-alt-2" },
 				{ label: "scikit-learn", logo: icon("scikitlearn") },
 			],
-		},
-		{
-			label: "Data & Automation",
-			icon: "bx-data",
-			headline: "Databases and the automations around them",
-			core: [
-				{ label: "SQL", icon: "bx-data" },
-				{ label: "PostgreSQL", logo: icon("postgresql") },
-				{ label: "n8n", logo: icon("n8n") },
+			familiar: [
+				{ label: "Matplotlib", icon: "bx-bar-chart-alt-2" },
+				{ label: "PyTorch", logo: icon("pytorch") },
+				{ label: "TensorFlow", logo: icon("tensorflow") },
+				{ label: "XGBoost", icon: "bx-trending-up" },
 			],
 		},
 		{
-			label: "Cloud & Web",
+			label: "automation & infra",
 			icon: "bx-server",
-			headline: "Shipping it: containers, cloud and a UI",
+			headline: "I automate the work and ship the services behind it.",
 			core: [
-				{ label: "AWS", icon: "bxl-aws" },
+				{ label: "n8n", logo: icon("n8n") },
+				{ label: "FastAPI", logo: icon("fastapi") },
+				{ label: "PostgreSQL", logo: icon("postgresql") },
 				{ label: "Docker", logo: icon("docker") },
+			],
+			familiar: [
+				{ label: "AWS", logo: "https://unpkg.com/boxicons@2.1.4/svg/logos/bxl-aws.svg" },
 				{ label: "Kubernetes", logo: icon("kubernetes") },
+				{ label: "Jenkins", logo: icon("jenkins") },
+				{ label: "Grafana", logo: icon("grafana") },
+			],
+		},
+		{
+			label: "frontend",
+			icon: "bx-layout",
+			headline: "I put a clean interface on top.",
+			core: [
 				{ label: "TypeScript", logo: icon("typescript") },
 				{ label: "React", logo: icon("react") },
 				{ label: "Node.js", logo: icon("nodedotjs") },
+			],
+			familiar: [
+				{ label: "Streamlit", logo: icon("streamlit") },
+				{ label: "Git", logo: icon("git") },
 			],
 		},
 	],
@@ -120,12 +139,12 @@ window.SITE = {
 	/* ---------- education timeline ---------- */
 	education: [
 		{
-			dates: "[START_YEAR] - 2026",
-			school: "[INSTITUTION]",
+			dates: "2022 - 2026",
+			school: "Bharati Vidyapeeth College of Engineering",
 			logo: "", // optional image url
-			location: "[CITY, COUNTRY]",
-			degree: "[DEGREE] in Artificial Intelligence & Machine Learning",
-			notes: ["Graduated 2026"],
+			location: "Pune, India",
+			degree: "B.Tech, Artificial Intelligence & Machine Learning",
+			notes: ["CGPA: 7.8"],
 		},
 	],
 
@@ -133,7 +152,33 @@ window.SITE = {
 	 * Empty = section hidden. Shape:
 	 * { id, company, tabRole, title, dates, metrics: [..], bullets: [..], back?: { metrics, bullets } }
 	 */
-	experience: [],
+	experience: [
+		{
+			id: "codsoft",
+			company: "Codsoft",
+			tabRole: "data science",
+			title: "Data Scientist Intern",
+			dates: "Aug 2026 ~ Oct 2026",
+			metrics: ["F1 +70%", "Latency -50%", "XGBoost"],
+			bullets: [
+				"Translated client business requirements into machine learning solutions; boosted F1 by 70% and cut latency by 50%.",
+				"Tested regression models across multiple algorithms and boosting techniques (XGBoost) and evaluated the metrics.",
+				"Gave technical demos and wrote documentation; used Git/GitHub and followed data confidentiality and access controls.",
+			],
+		},
+		{
+			id: "elewayte",
+			company: "Elewayte",
+			tabRole: "generative ai",
+			title: "Generative AI Intern",
+			dates: "Jun 2025 ~ Aug 2025",
+			metrics: ["LLM PoCs", "REST APIs", "Prompt engineering"],
+			bullets: [
+				"Developed LLM-based PoCs in Python and integrated them into web services via REST APIs alongside senior engineers.",
+				"Applied prompt engineering to improve responses; prepared solution documentation and PoC handovers.",
+			],
+		},
+	],
 
 	/* ---------- "what I'm building now" feature card ----------
 	 * Set to null to hide the section.

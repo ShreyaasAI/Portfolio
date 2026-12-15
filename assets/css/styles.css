@@ -281,7 +281,10 @@ button { font: inherit; cursor: pointer; background: none; border: 0; color: inh
 }
 
 /*=============== SKILLS ===============*/
-.stack { display: grid; gap: 1.25rem; }
+.stack { display: grid; gap: 1.25rem; position: relative; z-index: 1; }
+.skills.section { position: relative; overflow: hidden; }
+.section-blob { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.section-blob path { fill: var(--accent); opacity: .07; }
 @media (min-width: 768px) { .stack { grid-template-columns: repeat(2, 1fr); } }
 .stack__card { padding: 1.5rem; border: 2px solid #000; border-radius: 1rem; background: #fff; box-shadow: 6px 6px 0 #000; }
 .stack__label { display: flex; align-items: center; gap: .5rem; font-size: var(--small-font-size); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: .5rem; }
@@ -289,15 +292,15 @@ button { font: inherit; cursor: pointer; background: none; border: 0; color: inh
 .stack__headline { font-size: var(--h3-font-size); font-weight: var(--font-semibold); color: var(--title-color); margin-bottom: 1rem; }
 .stack__tier { display: grid; gap: .4rem; margin-top: .75rem; }
 .stack__tier-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--text-color-light); }
-.stack__tier--muted .chips li { opacity: .7; }
+.stack__tier--muted .stack__chips li { opacity: .7; }
 
-.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
-.chips li {
+.chips, .stack__chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chips li, .stack__chips li {
 	display: inline-flex; align-items: center; gap: .35rem;
 	padding: .25rem .65rem; border: 1px solid #d1d5db; border-radius: 999px;
 	font-size: var(--small-font-size); background: #fff;
 }
-.chips li[style*="--logo"]::before {
+.chips li[style*="--logo"]::before, .stack__chips li[style*="--logo"]::before {
 	content: ""; width: 14px; height: 14px; background: currentColor;
 	-webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
 }

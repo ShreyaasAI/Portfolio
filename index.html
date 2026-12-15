@@ -133,10 +133,17 @@
         </section>
 
         <!--=============== SKILLS ===============-->
-        <section class="skills section" id="skills" data-header-color="#FFFFFF">
+        <section class="skills section" id="skills" data-header-color="#FFFFFF" data-header-accent="#3B82F6">
             <h2 class="section__title" data-reveal>what I <em>use</em></h2>
+            <svg class="section-blob section-blob--skills" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+                <path d="M-60 120C120 60 250 200 300 360 352 528 300 700 420 800 520 884 660 850 760 920H-60Z"></path>
+                <path d="M1500 300C1340 250 1200 330 1150 470 1100 610 1180 760 1340 790 1410 804 1460 790 1500 770Z"></path>
+            </svg>
             <p class="side-note" aria-hidden="true">the tools I<br>reach for most</p>
-            <div class="stack container" id="stackGrid"></div>
+
+            <!-- Two tiers per area: "core" is what I reach for by default,
+                 "familiar" is what I have used in real projects. -->
+            <div class="stack container" id="stackGrid" data-reveal></div>
         </section>
 
         <!--=============== PROCESS (original: "how I run agent teams") ===============-->
