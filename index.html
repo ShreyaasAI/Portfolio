@@ -121,7 +121,13 @@
             <div class="about__container container">
                 <h2 class="section__title" data-reveal>about <em>me</em></h2>
                 <div class="about__grid" data-reveal>
-                    <img data-src="portrait" data-alt="portraitAlt" class="about__img" width="900" height="1200" loading="lazy" alt="">
+                    <!-- Before/after slider: greyscale on the left of the line, colour on the right. Wired in main.js (IMAGE COMPARE). -->
+                    <div class="cmp about__img" role="slider" tabindex="0" aria-label="Compare greyscale and colour photo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-cursor="drag">
+                        <img data-src="portrait" data-alt="portraitAlt" class="cmp__img" width="900" height="1200" loading="lazy" draggable="false" alt="">
+                        <div class="cmp__before"><img data-src="portrait" class="cmp__img" width="900" height="1200" loading="lazy" draggable="false" alt=""></div>
+                        <svg class="cmp__line" aria-hidden="true"><path></path></svg>
+                        <span class="cmp__knob" aria-hidden="true"><svg width="16" height="10" viewBox="0 0 16 10"><path d="M5 1 1 5l4 4M11 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </div>
                     <div class="about__content" id="aboutContent"></div>
                 </div>
             </div>

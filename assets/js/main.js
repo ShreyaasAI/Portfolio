@@ -406,6 +406,59 @@ function startReveals() {
 if (document.body.classList.contains("is-loaded")) startReveals();
 else document.addEventListener("loadingComplete", startReveals, { once: true });
 
+/*=============== IMAGE COMPARE ===============*/
+// Drag, click or use arrow keys to move the line; it bows in the drag direction and springs straight.
+$$(".cmp").forEach((el) => {
+	const before = $(".cmp__before", el), path = $(".cmp__line path", el), knob = $(".cmp__knob", el);
+	let p = 0.5, bend = 0, lastX = 0, dragging = false, raf = 0;
+
+	function draw() {
+		const w = el.clientWidth, h = el.clientHeight, x = p * w, c = x + bend;
+		path.setAttribute("d", `M ${x} 0 Q ${c} ${h / 2} ${x} ${h}`);
+		before.style.clipPath = `path("M 0 0 L ${x} 0 Q ${c} ${h / 2} ${x} ${h} L 0 ${h} Z")`;
+		// A quadratic's midpoint sits halfway to its control point.
+		knob.style.left = `${x + bend / 2}px`;
+		el.setAttribute("aria-valuenow", Math.round(p * 100));
+	}
+	function settle() {
+		bend *= 0.8;
+		if (Math.abs(bend) < 0.3) bend = 0;
+		draw();
+		raf = bend ? requestAnimationFrame(settle) : 0;
+	}
+	function moveTo(clientX) {
+		const r = el.getBoundingClientRect();
+		p = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+		if (!REDUCED_MOTION) bend = Math.max(-40, Math.min(40, bend + (clientX - lastX) * 0.6));
+		lastX = clientX;
+		draw();
+		if (!raf) raf = requestAnimationFrame(settle);
+	}
+
+	el.addEventListener("pointerdown", (e) => {
+		dragging = true;
+		lastX = e.clientX;
+		el.setPointerCapture(e.pointerId);
+		el.classList.add("is-dragging");
+		moveTo(e.clientX);
+	});
+	el.addEventListener("pointermove", (e) => dragging && moveTo(e.clientX));
+	const stop = () => {
+		dragging = false;
+		el.classList.remove("is-dragging");
+	};
+	el.addEventListener("pointerup", stop);
+	el.addEventListener("pointercancel", stop);
+	el.addEventListener("keydown", (e) => {
+		const step = { ArrowLeft: -0.05, ArrowRight: 0.05, Home: -1, End: 1 }[e.key];
+		if (step == null) return;
+		e.preventDefault();
+		p = Math.min(1, Math.max(0, p + step));
+		draw();
+	});
+	new ResizeObserver(draw).observe(el);
+});
+
 /*=============== EXPERIENCE TABS + NOTE FLIP ===============*/
 (function experience() {
 	const list = $("#companyList");
