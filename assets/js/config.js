@@ -224,7 +224,7 @@ window.SITE = {
 			title: "Return Desk",
 			tag: "Vision + ML",
 			year: "2026",
-			image: "assets/img/project-placeholder.svg",
+			image: "assets/img/projects/return-desk.png",
 			url: "https://return-desk.streamlit.app",
 			github: "https://github.com/ShreyaasAI/VLM-return-tracker",
 			description: "AI returns dashboard for clothing stores. A vision-language model reads each return photo to identify the product and defect, a scikit-learn risk model and hard rules flag risky cases, and an LLM routes each one to a human or handles it automatically.",
