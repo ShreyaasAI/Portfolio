@@ -59,9 +59,9 @@ window.SITE = {
 				{ label: "Claude Code", logo: icon("claude") },
 			],
 			familiar: [
-				{ label: "CrewAI", logo: icon("crewai") },
+				{ label: "Qdrant", logo: icon("qdrant") },
 				{ label: "Hugging Face", logo: icon("huggingface") },
-				{ label: "FAISS", icon: "bx-vector" },
+				{ label: "Guardrails AI", icon: "bx-shield-quarter" },
 				{ label: "Hermes", icon: "bx-bot" },
 				{ label: "OpenClaw", icon: "bx-bot" },
 			],
@@ -106,13 +106,13 @@ window.SITE = {
 			icon: "bx-layout",
 			headline: "I put a clean interface on top.",
 			core: [
-				{ label: "TypeScript", logo: icon("typescript") },
+				{ label: "Git", logo: icon("git") },
 				{ label: "React", logo: icon("react") },
 				{ label: "Node.js", logo: icon("nodedotjs") },
 			],
 			familiar: [
+				{ label: "TypeScript", logo: icon("typescript") },
 				{ label: "Streamlit", logo: icon("streamlit") },
-				{ label: "Git", logo: icon("git") },
 			],
 		},
 	],
